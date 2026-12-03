@@ -9,6 +9,9 @@ import {
   CalendarDays, ChevronRight, LockKeyhole, Mail, Eye, EyeOff
 } from "lucide-react";
 import "./style.css";
+import logoUrl from "./complexlearn-logo.png";
+import Timetable from "./Timetable.jsx";
+import Attendance from "./Attendance.jsx";
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -16,7 +19,6 @@ const supabase = supabaseUrl && supabaseAnonKey
   ? createClient(supabaseUrl, supabaseAnonKey)
   : null;
 
-const logoUrl = "/complexlearn-logo.png";
 
 function App() {
   const [session, setSession] = useState(null);
@@ -129,6 +131,8 @@ function App() {
     ["dashboard", "Dashboard", LayoutDashboard],
     ["ai", "AI Doubt Solver", Brain],
     ["tests", "Mock Tests", ClipboardCheck],
+    ["timetable", "Timetable", CalendarDays],
+    ["attendance", "Attendance", ClipboardCheck],
     ["planner", "Alarms & Reminders", AlarmClock],
     ["news", "Newspaper", Newspaper],
     ["library", "Digital Library", Library],
@@ -172,6 +176,8 @@ function App() {
           {active === "dashboard" && <Dashboard user={user} role={role} setActive={setActive} />}
           {active === "ai" && <AiSolver />}
           {active === "tests" && <MockTests />}
+          {active === "timetable" && <Timetable />}
+          {active === "attendance" && <Attendance />}
           {active === "planner" && <Planner />}
           {active === "news" && <News />}
           {active === "library" && <DigitalLibrary />}
